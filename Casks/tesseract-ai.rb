@@ -1,13 +1,13 @@
 cask "tesseract-ai" do
   arch arm: "-arm64"
 
-  version "0.12.4"
-  sha256 arm:   "9cb0614ad577ca29ec4e723ee7e4bd7eb0718df31bc1aabc1e7b988a0dd0626c",
-         intel: "aecab0561fd140a9890b739e7414024559cfdd72b16497dcb273e070b62fd38e"
+  version "0.12.13"
+  sha256 arm:   "b00054d11d8937e88bea3c7b6f60e7d818c3116e55502efb723832eec0f6a71a",
+         intel: "5374c1296a286c67c468ad2a01968e443d478174ac603445a9d629ffccc78188"
 
   url "https://github.com/opentech-dev/tesseract-release/releases/download/v#{version}/Tesseract-#{version}#{arch}.dmg"
   name "Tesseract"
-  desc "Free AI agent app that turns one sentence into finished work"
+  desc "Desktop AI that operates your computer and hands back finished work"
   homepage "https://tesseract.dev/"
 
   livecheck do
@@ -15,11 +15,13 @@ cask "tesseract-ai" do
     strategy :github_latest
   end
 
+  # The app updates itself; brew does not need to.
   auto_updates true
   depends_on macos: :monterey
 
   app "Tesseract.app"
 
+  # Conversations and settings in ~/.tesseract are left alone: the command-line agent uses them too.
   zap trash: [
     "~/Library/Application Support/Tesseract",
     "~/Library/Caches/dev.tesseract.app",
