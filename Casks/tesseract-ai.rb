@@ -1,9 +1,9 @@
 cask "tesseract-ai" do
   arch arm: "-arm64"
 
-  version "0.12.13"
-  sha256 arm:   "b00054d11d8937e88bea3c7b6f60e7d818c3116e55502efb723832eec0f6a71a",
-         intel: "5374c1296a286c67c468ad2a01968e443d478174ac603445a9d629ffccc78188"
+  version "0.12.15"
+  sha256 arm:   "40bda42aab80adf1ea43e5d9265576836b0773218e44a82ff913fcf703116d92",
+         intel: "4adcc4de0af1d8e6854a665b5d6190b072941a2b92b0ba2227ecf2b3d41f04d8"
 
   url "https://github.com/opentech-dev/tesseract-release/releases/download/v#{version}/Tesseract-#{version}#{arch}.dmg"
   name "Tesseract"
